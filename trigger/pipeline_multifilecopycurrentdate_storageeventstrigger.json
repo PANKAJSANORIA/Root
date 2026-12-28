@@ -2,7 +2,7 @@
 	"name": "pipeline_multifilecopycurrentdate_storageeventstrigger",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Started",
+		"runtimeState": "Stopped",
 		"pipelines": [
 			{
 				"pipelineReference": {
