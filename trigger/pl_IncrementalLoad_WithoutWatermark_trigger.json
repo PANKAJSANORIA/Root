@@ -1,5 +1,5 @@
 {
-	"name": "trigger1",
+	"name": "pl_IncrementalLoad_WithoutWatermark_trigger",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
