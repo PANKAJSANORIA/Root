@@ -34,6 +34,9 @@
 		},
 		"healthcaregen2sourcecsv_properties_typeProperties_url": {
 			"value": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/bcea231f-91d4-45c5-873d-32a7fa3a77fa/resourceGroups/rg-dataeng-pankajsanoria/providers/Microsoft.Storage/storageAccounts/panksgen2"
 		}
 	}
 }

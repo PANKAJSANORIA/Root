@@ -47,6 +47,10 @@
 			"type": "string",
 			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
 		},
+		"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/bcea231f-91d4-45c5-873d-32a7fa3a77fa/resourceGroups/rg-dataeng-pankajsanoria/providers/Microsoft.Storage/storageAccounts/panksgen2"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -121,6 +125,9 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
+						"value": "[parameters('pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope')]"
 					}
 				}
 			},
