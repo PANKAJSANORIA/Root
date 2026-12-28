@@ -1214,7 +1214,7 @@
 					"recurrence": {
 						"frequency": "Day",
 						"interval": 1,
-						"startTime": "2026-12-28T12:55:00",
+						"startTime": "2026-12-28T13:07:00",
 						"timeZone": "GMT Standard Time",
 						"schedule": {}
 					}
