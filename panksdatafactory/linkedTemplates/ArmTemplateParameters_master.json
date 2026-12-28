@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "panksdatafactory"
+		},
+		"AzureBlobStorage2_connectionString": {
+			"value": ""
+		},
+		"AzureBlobStorageConsumerLoan_connectionString": {
+			"value": ""
+		},
+		"LS_panksgen2_accountKey": {
+			"value": ""
+		},
+		"SqlServer1_password": {
+			"value": ""
+		},
+		"healthcaregen2sourcecsv_accountKey": {
+			"value": ""
+		},
+		"LS_panksgen2_properties_typeProperties_url": {
+			"value": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"SqlServer1_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"SqlServer1_properties_typeProperties_database": {
+			"value": "HealthCare"
+		},
+		"SqlServer1_properties_typeProperties_userName": {
+			"value": "desktop-1r5lve6\\acer"
+		},
+		"healthcaregen2sourcecsv_properties_typeProperties_url": {
+			"value": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
