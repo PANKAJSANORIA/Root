@@ -1,0 +1,12 @@
+{
+	"name": "AzureBlobStorageConsumerLoan",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"connectionString": "DefaultEndpointsProtocol=https;AccountName=panksstorageaccount;EndpointSuffix=core.windows.net;",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDQ1M0FFNzk0LTBDNzgtNDQ3Mi1CRDU1LTA2RkJBOTk0MzYyRl82ZmVlMjY5ZS02ZGE4LTQ5N2MtODY4Yy0xNjhjMWUyOTE3MzgiDQp9"
+		}
+	}
+}

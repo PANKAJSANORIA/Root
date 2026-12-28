@@ -1,0 +1,21 @@
+{
+	"name": "panksdatafactory",
+	"properties": {
+		"globalConfigurations": {
+			"PipelineBillingEnabled": "true",
+			"factoryStagingLSReferenceName": "LS_panksgen2",
+			"factoryStagingLSType": "LinkedServiceReference"
+		},
+		"trustModeClaimForMi": {
+			"value": "Enabled",
+			"editable": true,
+			"isExplicitlySet": true
+		}
+	},
+	"location": "westcentralus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "a071de7c-94f3-4e97-83a5-8aada4d24dd2",
+		"tenantId": "463604a8-7158-4ef7-b308-62d64c7c5f84"
+	}
+}
