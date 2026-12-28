@@ -1,0 +1,24 @@
+{
+	"name": "pipeline_multifilecopycurrentdate_storageeventstrigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pipeline_multifilecopycurrentdate",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/healthcaresource/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/bcea231f-91d4-45c5-873d-32a7fa3a77fa/resourceGroups/rg-dataeng-pankajsanoria/providers/Microsoft.Storage/storageAccounts/panksgen2",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}
