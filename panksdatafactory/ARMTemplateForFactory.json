@@ -2223,14 +2223,7 @@
 						"interval": 1,
 						"startTime": "2026-12-28T13:07:00",
 						"timeZone": "GMT Standard Time",
-						"schedule": {
-							"minutes": [
-								0
-							],
-							"hours": [
-								2
-							]
-						}
+						"schedule": {}
 					}
 				}
 			},
