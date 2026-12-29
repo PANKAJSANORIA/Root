@@ -179,6 +179,18 @@
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "Append variable1",
+				"type": "AppendVariable",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "test",
+					"value": ""
+				}
 			}
 		],
 		"variables": {
@@ -190,6 +202,9 @@
 			},
 			"Size": {
 				"type": "Integer"
+			},
+			"test": {
+				"type": "Array"
 			}
 		},
 		"annotations": []
