@@ -2,7 +2,7 @@
 	"name": "pl_IncrementalLoad_WithoutWatermark_trigger",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Started",
+		"runtimeState": "Stopped",
 		"pipelines": [
 			{
 				"pipelineReference": {
