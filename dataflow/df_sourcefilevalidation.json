@@ -1,0 +1,37 @@
+{
+	"name": "df_sourcefilevalidation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "Excel1",
+						"type": "DatasetReference"
+					},
+					"name": "sourcefileparts"
+				}
+			],
+			"sinks": [],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"          ID as short,",
+				"          Number as string,",
+				"          Parts as string,",
+				"          Cost as double,",
+				"          MfgYear as short,",
+				"          MfgDate as string,",
+				"          Deprecated as string,",
+				"          EmailAddress as string,",
+				"          PhoneNumber as integer,",
+				"          SupplierName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     inferDriftedColumnTypes: true,",
+				"     ignoreNoFilesFound: false) ~> sourcefileparts"
+			]
+		}
+	}
+}
