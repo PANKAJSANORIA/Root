@@ -11,6 +11,9 @@
 		"AzureBlobStorageConsumerLoan_connectionString": {
 			"value": ""
 		},
+		"FileValidationErrorrows_accountKey": {
+			"value": ""
+		},
 		"LS_panksgen2_accountKey": {
 			"value": ""
 		},
@@ -19,6 +22,9 @@
 		},
 		"healthcaregen2sourcecsv_accountKey": {
 			"value": ""
+		},
+		"FileValidationErrorrows_properties_typeProperties_url": {
+			"value": "https://panksgen2.dfs.core.windows.net/"
 		},
 		"LS_panksgen2_properties_typeProperties_url": {
 			"value": "https://panksgen2.dfs.core.windows.net/"

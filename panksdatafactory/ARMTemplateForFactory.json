@@ -15,6 +15,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'AzureBlobStorageConsumerLoan'"
 		},
+		"FileValidationErrorrows_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'FileValidationErrorrows'"
+		},
 		"LS_panksgen2_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'LS_panksgen2'"
@@ -26,6 +30,10 @@
 		"healthcaregen2sourcecsv_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'healthcaregen2sourcecsv'"
+		},
+		"FileValidationErrorrows_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
 		},
 		"LS_panksgen2_properties_typeProperties_url": {
 			"type": "string",
@@ -640,7 +648,7 @@
 						"type": "IfCondition",
 						"dependsOn": [
 							{
-								"activity": "Get Metadata1",
+								"activity": "Setvariable_FileColumnCount",
 								"dependencyConditions": [
 									"Succeeded"
 								]
@@ -649,7 +657,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@and(\n    and(\n        equals(activity('Get Metadata1').output.exists, true),\n        greater(activity('Get Metadata1').output.size, 0)\n    ),\n    greater(activity('Get Metadata1').output.columnCount, 22)\n)",
+								"value": "@and(\n    and(\n        equals(activity('Get Metadata1').output.exists, true),\n        greater(activity('Get Metadata1').output.size, 0)\n    ),\n    greater(activity('Get Metadata1').output.columnCount, 9)\n)",
 								"type": "Expression"
 							},
 							"ifFalseActivities": [
@@ -687,7 +695,14 @@
 								{
 									"name": "Copy data1",
 									"type": "Copy",
-									"dependsOn": [],
+									"dependsOn": [
+										{
+											"activity": "Data flow1",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
 									"policy": {
 										"timeout": "0.12:00:00",
 										"retry": 0,
@@ -743,24 +758,49 @@
 											"parameters": {}
 										}
 									]
+								},
+								{
+									"name": "Data flow1",
+									"type": "ExecuteDataFlow",
+									"dependsOn": [],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"dataflow": {
+											"referenceName": "df_sourcefilevalidation",
+											"type": "DataFlowReference",
+											"parameters": {},
+											"datasetParameters": {
+												"sourcefileparts": {},
+												"sink1": {},
+												"sink2": {},
+												"sink3": {},
+												"sink4": {},
+												"sink5": {},
+												"sink6": {},
+												"sink7": {},
+												"sink8": {}
+											}
+										},
+										"staging": {},
+										"compute": {
+											"coreCount": 8,
+											"computeType": "General"
+										},
+										"traceLevel": "Fine"
+									}
 								}
 							]
 						}
 					},
 					{
-						"name": "Validation1",
-						"type": "Validation",
-						"state": "Inactive",
-						"onInactiveMarkAs": "Succeeded",
-						"dependsOn": [],
-						"userProperties": [],
-						"typeProperties": {
-							"timeout": "0.12:00:00",
-							"sleep": 10
-						}
-					},
-					{
-						"name": "Set variable1",
+						"name": "Setvariable_FileExist",
 						"type": "SetVariable",
 						"dependsOn": [
 							{
@@ -778,7 +818,55 @@
 						"typeProperties": {
 							"variableName": "FileExist",
 							"value": {
-								"value": "activity('Get Metadata1').output.exists",
+								"value": "@activity('Get Metadata1').output.exists",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Setvariable_FileSize",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "Setvariable_FileExist",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "Size",
+							"value": {
+								"value": "@activity('Get Metadata1').output.size",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "Setvariable_FileColumnCount",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "Setvariable_FileSize",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "Size",
+							"value": {
+								"value": "@activity('Get Metadata1').output.columnCount",
 								"type": "Expression"
 							}
 						}
@@ -789,13 +877,16 @@
 				},
 				"variables": {
 					"FileExist": {
-						"type": "String"
+						"type": "Boolean"
 					},
 					"ColumnCount": {
 						"type": "Integer"
 					},
 					"Size": {
 						"type": "Integer"
+					},
+					"test": {
+						"type": "Array"
 					}
 				},
 				"annotations": []
@@ -803,7 +894,8 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/ds_FileValidationGen2')]",
 				"[concat(variables('factoryId'), '/linkedServices/SqlServer1')]",
-				"[concat(variables('factoryId'), '/datasets/dsgen2sinkfilevalidation')]"
+				"[concat(variables('factoryId'), '/datasets/dsgen2sinkfilevalidation')]",
+				"[concat(variables('factoryId'), '/dataflows/df_sourcefilevalidation')]"
 			]
 		},
 		{
@@ -1702,6 +1794,32 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/Excel1')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_panksgen2",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "Excel",
+				"typeProperties": {
+					"sheetName": "ADF_Input",
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileName": "Parts.xlsx",
+						"fileSystem": "healthcaresource"
+					},
+					"firstRowAsHeader": true
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_panksgen2')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/IncrementalLoadWaterMarkLookup')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -1753,6 +1871,144 @@
 				"type": "SqlServerTable",
 				"schema": [],
 				"typeProperties": {}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/SqlServer1')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SqlQualityDataParts')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServer1",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "ID",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "Number",
+						"type": "varchar"
+					},
+					{
+						"name": "Parts",
+						"type": "varchar"
+					},
+					{
+						"name": "Cost",
+						"type": "decimal",
+						"precision": 12,
+						"scale": 5
+					},
+					{
+						"name": "MfgYear",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "MfgDate",
+						"type": "varchar"
+					},
+					{
+						"name": "Deprecated",
+						"type": "varchar"
+					},
+					{
+						"name": "EmailAddress",
+						"type": "varchar"
+					},
+					{
+						"name": "PhoneNumber",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "SupplierName",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "dbo",
+					"table": "ADF_QualityData"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/SqlServer1')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SqlServerSinkErrorDataParts')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServer1",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "ID",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "Number",
+						"type": "varchar"
+					},
+					{
+						"name": "Parts",
+						"type": "varchar"
+					},
+					{
+						"name": "Cost",
+						"type": "decimal",
+						"precision": 12,
+						"scale": 5
+					},
+					{
+						"name": "MfgYear",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "MfgDate",
+						"type": "varchar"
+					},
+					{
+						"name": "Deprecated",
+						"type": "varchar"
+					},
+					{
+						"name": "EmailAddress",
+						"type": "varchar"
+					},
+					{
+						"name": "PhoneNumber",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "SupplierName",
+						"type": "varchar"
+					},
+					{
+						"name": "ErrorReason",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "dbo",
+					"table": "ADF_ErrorData"
+				}
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/SqlServer1')]"
@@ -1969,7 +2225,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"linkedServiceName": {
-					"referenceName": "LS_panksgen2",
+					"referenceName": "FileValidationErrorrows",
 					"type": "LinkedServiceReference"
 				},
 				"annotations": [],
@@ -1977,7 +2233,7 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "patients.csv",
+						"fileName": "Partscsv.csv",
 						"fileSystem": "healthcaresource"
 					},
 					"columnDelimiter": ",",
@@ -1987,86 +2243,74 @@
 				},
 				"schema": [
 					{
-						"name": "Id",
+						"name": "ID",
 						"type": "String"
 					},
 					{
-						"name": "BIRTHDATE",
+						"name": "Number",
 						"type": "String"
 					},
 					{
-						"name": "DEATHDATE",
+						"name": "Parts",
 						"type": "String"
 					},
 					{
-						"name": "PREFIX",
+						"name": "Cost",
 						"type": "String"
 					},
 					{
-						"name": "FIRST",
+						"name": "MfgYear",
 						"type": "String"
 					},
 					{
-						"name": "LAST",
+						"name": "MfgDate",
 						"type": "String"
 					},
 					{
-						"name": "SUFFIX",
+						"name": "Deprecated",
 						"type": "String"
 					},
 					{
-						"name": "MAIDEN",
+						"name": "EmailAddress",
 						"type": "String"
 					},
 					{
-						"name": "MARITAL",
+						"name": "PhoneNumber",
 						"type": "String"
 					},
 					{
-						"name": "RACE",
-						"type": "String"
-					},
-					{
-						"name": "ETHNICITY",
-						"type": "String"
-					},
-					{
-						"name": "GENDER",
-						"type": "String"
-					},
-					{
-						"name": "BIRTHPLACE",
-						"type": "String"
-					},
-					{
-						"name": "ADDRESS",
-						"type": "String"
-					},
-					{
-						"name": "CITY",
-						"type": "String"
-					},
-					{
-						"name": "STATE",
-						"type": "String"
-					},
-					{
-						"name": "COUNTY",
-						"type": "String"
-					},
-					{
-						"name": "ZIP",
-						"type": "String"
-					},
-					{
-						"name": "LAT",
-						"type": "String"
-					},
-					{
-						"name": "LON",
+						"name": "SupplierName",
 						"type": "String"
 					}
 				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/FileValidationErrorrows')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ds_sink_error_file')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_panksgen2",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileName": "abc.csv",
+						"fileSystem": "healthcaresink"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_panksgen2')]"
@@ -2372,6 +2616,23 @@
 			"dependsOn": []
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/FileValidationErrorrows')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('FileValidationErrorrows_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('FileValidationErrorrows_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/LS_panksgen2')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -2579,6 +2840,182 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/DS_ExcelEmpGen2')]",
 				"[concat(variables('factoryId'), '/datasets/DSDataFlowsink')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/df_sourcefilevalidation')]",
+			"type": "Microsoft.DataFactory/factories/dataflows",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "MappingDataFlow",
+				"typeProperties": {
+					"sources": [
+						{
+							"dataset": {
+								"referenceName": "ds_FileValidationGen2",
+								"type": "DatasetReference"
+							},
+							"name": "sourcefileparts"
+						}
+					],
+					"sinks": [
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink1"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink2"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink3"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink4"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink5"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink6"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink7"
+						},
+						{
+							"dataset": {
+								"referenceName": "ds_sink_error_file",
+								"type": "DatasetReference"
+							},
+							"name": "sink8"
+						}
+					],
+					"transformations": [
+						{
+							"name": "split1"
+						}
+					],
+					"scriptLines": [
+						"source(output(",
+						"          ID as string,",
+						"          Number as string,",
+						"          Parts as string,",
+						"          Cost as string,",
+						"          MfgYear as integer,",
+						"          MfgDate as string,",
+						"          Deprecated as string,",
+						"          EmailAddress as string,",
+						"          PhoneNumber as string,",
+						"          SupplierName as string",
+						"     ),",
+						"     allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     inferDriftedColumnTypes: true,",
+						"     ignoreNoFilesFound: false) ~> sourcefileparts",
+						"sourcefileparts split(isNull(Parts),",
+						"     MfgYear<2015,",
+						"     Deprecated!='Y' && Deprecated!='N' && Deprecated!='na',",
+						"     isNull(toDate(MfgDate, 'mm/dd/yyyy')),",
+						"     regexMatch(EmailAddress, '^(.+)@(.+)$'),",
+						"     regexMatch(toString(PhoneNumber), '^[0-9]{10}$'),",
+						"     !isNull(SupplierName),",
+						"     disjoint: false) ~> split1@(ErrorNullParts, ErrorMFGYear, ErrorDeprecatedFlag, ErrorDate, ErrorEmail, ErrorPhonenumber, ErrorName, QualityData)",
+						"split1@ErrorNullParts sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 1) ~> sink1",
+						"split1@ErrorMFGYear sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 1) ~> sink2",
+						"split1@ErrorDeprecatedFlag sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 3) ~> sink3",
+						"split1@ErrorDate sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 4) ~> sink4",
+						"split1@ErrorEmail sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 5) ~> sink5",
+						"split1@ErrorPhonenumber sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 6) ~> sink6",
+						"split1@ErrorName sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 7) ~> sink7",
+						"split1@QualityData sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     umask: 0022,",
+						"     preCommands: [],",
+						"     postCommands: [],",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     saveOrder: 8) ~> sink8"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_FileValidationGen2')]",
+				"[concat(variables('factoryId'), '/datasets/ds_sink_error_file')]"
 			]
 		}
 	]
