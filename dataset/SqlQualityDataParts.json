@@ -1,0 +1,62 @@
+{
+	"name": "SqlQualityDataParts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "ID",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Number",
+				"type": "varchar"
+			},
+			{
+				"name": "Parts",
+				"type": "varchar"
+			},
+			{
+				"name": "Cost",
+				"type": "decimal",
+				"precision": 12,
+				"scale": 5
+			},
+			{
+				"name": "MfgYear",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MfgDate",
+				"type": "varchar"
+			},
+			{
+				"name": "Deprecated",
+				"type": "varchar"
+			},
+			{
+				"name": "EmailAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SupplierName",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "ADF_QualityData"
+		}
+	}
+}
