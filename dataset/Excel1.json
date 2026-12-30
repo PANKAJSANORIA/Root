@@ -8,9 +8,10 @@
 		"annotations": [],
 		"type": "Excel",
 		"typeProperties": {
+			"sheetName": "ADF_Input",
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Partscsv.csv",
+				"fileName": "Parts.xlsx",
 				"fileSystem": "healthcaresource"
 			},
 			"firstRowAsHeader": true
