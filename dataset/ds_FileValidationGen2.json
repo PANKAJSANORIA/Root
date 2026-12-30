@@ -2,7 +2,7 @@
 	"name": "ds_FileValidationGen2",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_panksgen2",
+			"referenceName": "FileValidationErrorrows",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "patients.csv",
+				"fileName": "Partscsv.csv",
 				"fileSystem": "healthcaresource"
 			},
 			"columnDelimiter": ",",

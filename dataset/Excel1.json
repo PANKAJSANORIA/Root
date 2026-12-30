@@ -2,16 +2,15 @@
 	"name": "Excel1",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "LS_panksgen2",
+			"referenceName": "FileValidationErrorrows",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
 		"type": "Excel",
 		"typeProperties": {
-			"sheetName": "ADF_Input",
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Parts.xlsx",
+				"fileName": "Partscsv.csv",
 				"fileSystem": "healthcaresource"
 			},
 			"firstRowAsHeader": true
