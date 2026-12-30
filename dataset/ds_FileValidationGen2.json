@@ -20,83 +20,43 @@
 		},
 		"schema": [
 			{
-				"name": "Id",
+				"name": "ID",
 				"type": "String"
 			},
 			{
-				"name": "BIRTHDATE",
+				"name": "Number",
 				"type": "String"
 			},
 			{
-				"name": "DEATHDATE",
+				"name": "Parts",
 				"type": "String"
 			},
 			{
-				"name": "PREFIX",
+				"name": "Cost",
 				"type": "String"
 			},
 			{
-				"name": "FIRST",
+				"name": "MfgYear",
 				"type": "String"
 			},
 			{
-				"name": "LAST",
+				"name": "MfgDate",
 				"type": "String"
 			},
 			{
-				"name": "SUFFIX",
+				"name": "Deprecated",
 				"type": "String"
 			},
 			{
-				"name": "MAIDEN",
+				"name": "EmailAddress",
 				"type": "String"
 			},
 			{
-				"name": "MARITAL",
+				"name": "PhoneNumber",
 				"type": "String"
 			},
 			{
-				"name": "RACE",
-				"type": "String"
-			},
-			{
-				"name": "ETHNICITY",
-				"type": "String"
-			},
-			{
-				"name": "GENDER",
-				"type": "String"
-			},
-			{
-				"name": "BIRTHPLACE",
-				"type": "String"
-			},
-			{
-				"name": "ADDRESS",
-				"type": "String"
-			},
-			{
-				"name": "CITY",
-				"type": "String"
-			},
-			{
-				"name": "STATE",
-				"type": "String"
-			},
-			{
-				"name": "COUNTY",
-				"type": "String"
-			},
-			{
-				"name": "ZIP",
-				"type": "String"
-			},
-			{
-				"name": "LAT",
-				"type": "String"
-			},
-			{
-				"name": "LON",
+				"name": "SupplierName",
 				"type": "String"
 			}
 		]
