@@ -198,7 +198,14 @@
 								"secureOutput": false,
 								"secureInput": false
 							},
-							"userProperties": []
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "test",
+								"value": {
+									"value": "@activity('LKP_config').output.value",
+									"type": "Expression"
+								}
+							}
 						}
 					]
 				}
@@ -211,6 +218,9 @@
 		},
 		"variables": {
 			"varRunDate": {
+				"type": "String"
+			},
+			"test": {
 				"type": "String"
 			}
 		},
