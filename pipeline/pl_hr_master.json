@@ -1,5 +1,5 @@
 {
-	"name": "pl_hr_validate_copy",
+	"name": "pl_hr_master",
 	"properties": {
 		"activities": [
 			{
@@ -223,6 +223,9 @@
 			"test": {
 				"type": "String"
 			}
+		},
+		"folder": {
+			"name": "HR"
 		},
 		"annotations": []
 	}

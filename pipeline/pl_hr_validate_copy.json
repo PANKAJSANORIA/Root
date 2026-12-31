@@ -1,0 +1,26 @@
+{
+	"name": "pl_hr_validate_copy",
+	"properties": {
+		"parameters": {
+			"FileName": {
+				"type": "string"
+			},
+			"FileType": {
+				"type": "string"
+			},
+			"ExpectedColumns": {
+				"type": "string"
+			},
+			"StagingFolder": {
+				"type": "string"
+			},
+			"ParentRunId": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "HR"
+		},
+		"annotations": []
+	}
+}
