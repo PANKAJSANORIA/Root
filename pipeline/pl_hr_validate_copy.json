@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "GM_file",
+				"name": "GM_incoming",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {
@@ -19,13 +19,39 @@
 						"referenceName": "ds_hr_csv",
 						"type": "DatasetReference"
 					},
-					"fieldList": [],
+					"fieldList": [
+						"childItems",
+						"exists"
+					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
 						"type": "DelimitedTextReadSettings"
+					}
+				}
+			},
+			{
+				"name": "F_csv",
+				"type": "Filter",
+				"dependsOn": [
+					{
+						"activity": "GM_incoming",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('GM_incoming').output.childItems",
+						"type": "Expression"
+					},
+					"condition": {
+						"value": "@and(equals(item().type,'File'),endswith(item().name,'.csv'))",
+						"type": "Expression"
 					}
 				}
 			}
