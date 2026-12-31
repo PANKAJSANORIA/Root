@@ -17,6 +17,41 @@
 	},
 	"resources": [
 		{
+			"name": "[concat(parameters('factoryName'), '/ds_watermark_sink')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "SqlServer1",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [
+					{
+						"name": "PersonID",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "Name",
+						"type": "varchar"
+					},
+					{
+						"name": "LastModifyTime",
+						"type": "datetime",
+						"precision": 23,
+						"scale": 3
+					}
+				],
+				"typeProperties": {
+					"schema": "dbo",
+					"table": "person_target"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/dataflow1')]",
 			"type": "Microsoft.DataFactory/factories/dataflows",
 			"apiVersion": "2018-06-01",
@@ -850,7 +885,9 @@
 				"annotations": [],
 				"lastPublishTime": "2026-12-27T19:10:05Z"
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_watermark_sink')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/pl_IncrementalLoad_WithoutWatermark')]",
@@ -1202,7 +1239,7 @@
 			"dependsOn": []
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/pl_hr_validate_copy')]",
+			"name": "[concat(parameters('factoryName'), '/pl_hr_master')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1400,6 +1437,8 @@
 								{
 									"name": "Set variable1",
 									"type": "SetVariable",
+									"state": "Inactive",
+									"onInactiveMarkAs": "Succeeded",
 									"dependsOn": [],
 									"policy": {
 										"secureOutput": false,
@@ -1411,6 +1450,48 @@
 										"value": {
 											"value": "@activity('LKP_config').output.value",
 											"type": "Expression"
+										}
+									}
+								},
+								{
+									"name": "EP_Validate_Copy",
+									"type": "ExecutePipeline",
+									"dependsOn": [
+										{
+											"activity": "Set variable1",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"policy": {
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"pipeline": {
+											"referenceName": "pl_hr_validate_copy",
+											"type": "PipelineReference"
+										},
+										"waitOnCompletion": true,
+										"parameters": {
+											"FileName": {
+												"value": "@concat(item().FilePrefix, variables('varRunDate'), '.csv')",
+												"type": "Expression"
+											},
+											"FileType": "@item().FileType",
+											"ExpectedColumns": {
+												"value": "@string(item().ExpectedColumns)",
+												"type": "Expression"
+											},
+											"StagingFolder": {
+												"value": "@item().StagingFolder",
+												"type": "Expression"
+											},
+											"ParentRunId": {
+												"value": "@pipeline().RunId\n",
+												"type": "Expression"
+											}
 										}
 									}
 								}
@@ -1433,6 +1514,9 @@
 					"test": {
 						"type": "String"
 					}
+				},
+				"folder": {
+					"name": "HR"
 				},
 				"annotations": []
 			},

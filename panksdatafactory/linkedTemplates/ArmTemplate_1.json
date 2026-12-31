@@ -45,6 +45,40 @@
 	},
 	"resources": [
 		{
+			"name": "[concat(parameters('factoryName'), '/gen2multifiesink')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_panksgen2",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"FileNamesink": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"fileName": {
+							"value": "@dataset().FileNamesink",
+							"type": "Expression"
+						},
+						"fileSystem": "healthcaresink"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/gen2sourcemultifile')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -669,7 +703,8 @@
 				"lastPublishTime": "2026-12-25T20:02:05Z"
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/gen2sourcemultifile')]"
+				"[concat(variables('factoryId'), '/datasets/gen2sourcemultifile')]",
+				"[concat(variables('factoryId'), '/datasets/gen2multifiesink')]"
 			]
 		},
 		{
@@ -1019,43 +1054,6 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/ls_sql_hr')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/ds_watermark_sink')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "SqlServer1",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "SqlServerTable",
-				"schema": [
-					{
-						"name": "PersonID",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "Name",
-						"type": "varchar"
-					},
-					{
-						"name": "LastModifyTime",
-						"type": "datetime",
-						"precision": 23,
-						"scale": 3
-					}
-				],
-				"typeProperties": {
-					"schema": "dbo",
-					"table": "person_target"
-				}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/SqlServer1')]"
 			]
 		}
 	]
