@@ -73,7 +73,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "varRunDate",
-					"value": "@if(empty(pipeline().parameters.RunDate),\nformatDateTime(convertTimeZone(utcNow(),'UTC','India Standard\nTime'),'ddMMyyyy'), pipeline().parameters.RunDate)"
+					"value": {
+						"value": "@if(\n    empty(pipeline().parameters.RunDate),\n    formatDateTime(\n        addMinutes(utcNow(),330),\n        'ddMMyyyy'\n    ),\n    pipeline().parameters.RunDate\n)",
+						"type": "Expression"
+					}
 				}
 			}
 		],
