@@ -109,7 +109,7 @@
 						"referenceName": "ds_sql_hr",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": true
+					"firstRowOnly": false
 				}
 			},
 			{
@@ -136,7 +136,7 @@
 					"storedProcedureParameters": {
 						"Message": {
 							"value": {
-								"value": "@concat('CSV files found: ',string(length(activity('F_csv').output.Value)), ', expected: ',string(length(activity('LKP_config').output.value)))",
+								"value": "@concat(\n    'CSV files found: ',\n    string(length(activity('F_csv').output.value)),\n    ', expected: ',\n    string(length(activity('LKP_config').output.value))\n)",
 								"type": "Expression"
 							},
 							"type": "String"
