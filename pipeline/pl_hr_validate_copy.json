@@ -174,8 +174,6 @@
 			{
 				"name": "FE_files",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "SP_log_start",
@@ -193,18 +191,14 @@
 					"isSequential": false,
 					"activities": [
 						{
-							"name": "EP_validate_copy",
-							"type": "ExecutePipeline",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
+							"name": "Set variable1",
+							"type": "SetVariable",
 							"dependsOn": [],
 							"policy": {
+								"secureOutput": false,
 								"secureInput": false
 							},
-							"userProperties": [],
-							"typeProperties": {
-								"waitOnCompletion": true
-							}
+							"userProperties": []
 						}
 					]
 				}
