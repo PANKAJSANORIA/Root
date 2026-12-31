@@ -54,8 +54,39 @@
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "SV_runDate",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "F_csv",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "varRunDate",
+					"value": "@if(empty(pipeline().parameters.RunDate),\nformatDateTime(convertTimeZone(utcNow(),'UTC','India Standard\nTime'),'ddMMyyyy'), pipeline().parameters.RunDate)"
+				}
 			}
 		],
+		"parameters": {
+			"RunDate": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"varRunDate": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
