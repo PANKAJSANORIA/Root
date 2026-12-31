@@ -121,7 +121,8 @@
 					"dataset": {
 						"referenceName": "ds_sql_hr",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": true
 				}
 			}
 		],
