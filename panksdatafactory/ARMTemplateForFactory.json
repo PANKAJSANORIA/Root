@@ -31,6 +31,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'healthcaregen2sourcecsv'"
 		},
+		"ls_adls_hr_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_hr'"
+		},
+		"ls_sql_hr_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_sql_hr'"
+		},
 		"FileValidationErrorrows_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
@@ -54,6 +62,22 @@
 		"healthcaregen2sourcecsv_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"ls_adls_hr_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://hrprojectgen2.dfs.core.windows.net/"
+		},
+		"ls_sql_hr_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"ls_sql_hr_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "HR"
+		},
+		"ls_sql_hr_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "desktop-1r5lve6\\acer"
 		},
 		"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -1442,6 +1466,205 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/pl_hr_validate_copy')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "GM_incoming",
+						"type": "GetMetadata",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataset": {
+								"referenceName": "ds_hr_csv",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"fieldList": [
+								"childItems",
+								"exists"
+							],
+							"storeSettings": {
+								"type": "AzureBlobFSReadSettings",
+								"recursive": true,
+								"enablePartitionDiscovery": false
+							},
+							"formatSettings": {
+								"type": "DelimitedTextReadSettings"
+							}
+						}
+					},
+					{
+						"name": "F_csv",
+						"type": "Filter",
+						"dependsOn": [
+							{
+								"activity": "GM_incoming",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"items": {
+								"value": "@activity('GM_incoming').output.childItems",
+								"type": "Expression"
+							},
+							"condition": {
+								"value": "@and(equals(item().type,'File'),endswith(item().name,'.csv'))",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "SV_runDate",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "F_csv",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "varRunDate",
+							"value": {
+								"value": "@if(\n    empty(pipeline().parameters.RunDate),\n    formatDateTime(\n        addMinutes(utcNow(),330),\n        'ddMMyyyy'\n    ),\n    pipeline().parameters.RunDate\n)",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "LKP_config",
+						"type": "Lookup",
+						"dependsOn": [
+							{
+								"activity": "SV_runDate",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"source": {
+								"type": "SqlServerSource",
+								"sqlReaderQuery": "SELECT FileType, FilePrefix, ExpectedColumns, StagingFolder FROM dbo.FileConfig WHERE IsActive = 1",
+								"queryTimeout": "02:00:00",
+								"partitionOption": "None"
+							},
+							"dataset": {
+								"referenceName": "ds_sql_hr",
+								"type": "DatasetReference",
+								"parameters": {}
+							},
+							"firstRowOnly": false
+						}
+					},
+					{
+						"name": "SP_log_start",
+						"type": "SqlServerStoredProcedure",
+						"dependsOn": [
+							{
+								"activity": "LKP_config",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"storedProcedureName": "[[dbo].[usp_LogPipeline]",
+							"storedProcedureParameters": {
+								"Message": {
+									"value": {
+										"value": "@concat(\n    'CSV files found: ',\n    string(length(activity('F_csv').output.value)),\n    ', expected: ',\n    string(length(activity('LKP_config').output.value))\n)",
+										"type": "Expression"
+									},
+									"type": "String"
+								},
+								"PipelineName": {
+									"value": {
+										"value": "@pipeline().Pipeline",
+										"type": "Expression"
+									},
+									"type": "String"
+								},
+								"RunId": {
+									"value": {
+										"value": "@pipeline().RunId",
+										"type": "Expression"
+									},
+									"type": "String"
+								},
+								"Stage": {
+									"value": "START",
+									"type": "String"
+								},
+								"Status": {
+									"value": "Running",
+									"type": "String"
+								}
+							}
+						},
+						"linkedServiceName": {
+							"referenceName": "ls_sql_hr",
+							"type": "LinkedServiceReference"
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"RunDate": {
+						"type": "string"
+					}
+				},
+				"variables": {
+					"varRunDate": {
+						"type": "String"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/ds_hr_csv')]",
+				"[concat(variables('factoryId'), '/datasets/ds_sql_hr')]",
+				"[concat(variables('factoryId'), '/linkedServices/ls_sql_hr')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/sqltalecopypipeline')]",
 			"type": "Microsoft.DataFactory/factories/pipelines",
 			"apiVersion": "2018-06-01",
@@ -2289,6 +2512,34 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/ds_hr_csv')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_adls_hr",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"folderPath": "incoming",
+						"fileSystem": "hrproject"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ls_adls_hr')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ds_sink_error_file')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -2314,6 +2565,24 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_panksgen2')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ds_sql_hr')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_sql_hr",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "SqlServerTable",
+				"schema": [],
+				"typeProperties": {}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ls_sql_hr')]"
 			]
 		},
 		{
@@ -2693,6 +2962,51 @@
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_adls_hr')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_adls_hr_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_adls_hr_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_sql_hr')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "SqlServer",
+				"typeProperties": {
+					"server": "[parameters('ls_sql_hr_properties_typeProperties_server')]",
+					"database": "[parameters('ls_sql_hr_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": true,
+					"authenticationType": "Windows",
+					"userName": "[parameters('ls_sql_hr_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('ls_sql_hr_password')]"
+					}
+				},
+				"connectVia": {
+					"referenceName": "shir",
+					"type": "IntegrationRuntimeReference"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/integrationRuntimes/shir')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/pipeline_multifilecopycurrentdate_storageeventstrigger')]",

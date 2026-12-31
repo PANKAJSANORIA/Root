@@ -31,6 +31,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'healthcaregen2sourcecsv'"
 		},
+		"ls_adls_hr_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_hr'"
+		},
+		"ls_sql_hr_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_sql_hr'"
+		},
 		"FileValidationErrorrows_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
@@ -54,6 +62,22 @@
 		"healthcaregen2sourcecsv_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"ls_adls_hr_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://hrprojectgen2.dfs.core.windows.net/"
+		},
+		"ls_sql_hr_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"ls_sql_hr_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "HR"
+		},
+		"ls_sql_hr_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "desktop-1r5lve6\\acer"
 		},
 		"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
 			"type": "string",
@@ -101,6 +125,9 @@
 					"healthcaregen2sourcecsv_accountKey": {
 						"value": "[parameters('healthcaregen2sourcecsv_accountKey')]"
 					},
+					"ls_adls_hr_accountKey": {
+						"value": "[parameters('ls_adls_hr_accountKey')]"
+					},
 					"FileValidationErrorrows_properties_typeProperties_url": {
 						"value": "[parameters('FileValidationErrorrows_properties_typeProperties_url')]"
 					},
@@ -109,6 +136,9 @@
 					},
 					"healthcaregen2sourcecsv_properties_typeProperties_url": {
 						"value": "[parameters('healthcaregen2sourcecsv_properties_typeProperties_url')]"
+					},
+					"ls_adls_hr_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_hr_properties_typeProperties_url')]"
 					}
 				}
 			},
@@ -131,6 +161,9 @@
 					"SqlServer1_password": {
 						"value": "[parameters('SqlServer1_password')]"
 					},
+					"ls_sql_hr_password": {
+						"value": "[parameters('ls_sql_hr_password')]"
+					},
 					"SqlServer1_properties_typeProperties_server": {
 						"value": "[parameters('SqlServer1_properties_typeProperties_server')]"
 					},
@@ -139,6 +172,15 @@
 					},
 					"SqlServer1_properties_typeProperties_userName": {
 						"value": "[parameters('SqlServer1_properties_typeProperties_userName')]"
+					},
+					"ls_sql_hr_properties_typeProperties_server": {
+						"value": "[parameters('ls_sql_hr_properties_typeProperties_server')]"
+					},
+					"ls_sql_hr_properties_typeProperties_database": {
+						"value": "[parameters('ls_sql_hr_properties_typeProperties_database')]"
+					},
+					"ls_sql_hr_properties_typeProperties_userName": {
+						"value": "[parameters('ls_sql_hr_properties_typeProperties_userName')]"
 					}
 				}
 			},

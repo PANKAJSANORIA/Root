@@ -23,6 +23,12 @@
 		"healthcaregen2sourcecsv_accountKey": {
 			"value": ""
 		},
+		"ls_adls_hr_accountKey": {
+			"value": ""
+		},
+		"ls_sql_hr_password": {
+			"value": ""
+		},
 		"FileValidationErrorrows_properties_typeProperties_url": {
 			"value": "https://panksgen2.dfs.core.windows.net/"
 		},
@@ -40,6 +46,18 @@
 		},
 		"healthcaregen2sourcecsv_properties_typeProperties_url": {
 			"value": "https://panksgen2.dfs.core.windows.net/"
+		},
+		"ls_adls_hr_properties_typeProperties_url": {
+			"value": "https://hrprojectgen2.dfs.core.windows.net/"
+		},
+		"ls_sql_hr_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"ls_sql_hr_properties_typeProperties_database": {
+			"value": "HR"
+		},
+		"ls_sql_hr_properties_typeProperties_userName": {
+			"value": "desktop-1r5lve6\\acer"
 		},
 		"pipeline_multifilecopycurrentdate_storageeventstrigger_properties_typeProperties_scope": {
 			"value": "/subscriptions/bcea231f-91d4-45c5-873d-32a7fa3a77fa/resourceGroups/rg-dataeng-pankajsanoria/providers/Microsoft.Storage/storageAccounts/panksgen2"
