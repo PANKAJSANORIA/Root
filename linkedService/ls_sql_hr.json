@@ -1,0 +1,17 @@
+{
+	"name": "ls_sql_hr",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "localhost",
+			"database": "HR",
+			"encrypt": "mandatory",
+			"trustServerCertificate": true,
+			"authenticationType": "Windows",
+			"userName": "desktop-1r5lve6\\acer",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDQ1M0FFNzk0LTBDNzgtNDQ3Mi1CRDU1LTA2RkJBOTk0MzYyRl85MDhmYjc5My1lMDIzLTQ5MmQtYTc3Mi0zZTE5OWJmMGI0M2UiDQp9"
+		}
+	}
+}
