@@ -67,11 +67,19 @@
 				"userProperties": [],
 				"typeProperties": {
 					"dataset": {
-						"referenceName": "ds_hr_csv",
-						"type": "DatasetReference"
+						"referenceName": "ds_hr_incoming_csv",
+						"type": "DatasetReference",
+						"parameters": {
+							"FileName": {
+								"value": "@pipeline().parameters.FileName",
+								"type": "Expression"
+							}
+						}
 					},
 					"fieldList": [
-						"exists"
+						"exists",
+						"columnCount",
+						"size"
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
@@ -174,8 +182,14 @@
 									},
 									"inputs": [
 										{
-											"referenceName": "ds_hr_csv",
-											"type": "DatasetReference"
+											"referenceName": "ds_hr_incoming_csv",
+											"type": "DatasetReference",
+											"parameters": {
+												"FileName": {
+													"value": "@pipeline().parameters.FileName",
+													"type": "Expression"
+												}
+											}
 										}
 									],
 									"outputs": [
@@ -291,8 +305,14 @@
 									},
 									"inputs": [
 										{
-											"referenceName": "ds_hr_csv",
-											"type": "DatasetReference"
+											"referenceName": "ds_hr_incoming_csv",
+											"type": "DatasetReference",
+											"parameters": {
+												"FileName": {
+													"value": "@pipeline().parameters.FileName",
+													"type": "Expression"
+												}
+											}
 										}
 									],
 									"outputs": [
