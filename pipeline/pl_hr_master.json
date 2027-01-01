@@ -270,17 +270,17 @@
 					"isSequential": true,
 					"activities": [
 						{
-							"name": "Set variable2",
-							"type": "SetVariable",
+							"name": "AV_rejected",
+							"description": "AV_rejected",
+							"type": "AppendVariable",
 							"dependsOn": [],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "test",
-								"value": "test"
+								"variableName": "arrRejected",
+								"value": {
+									"value": "@activity('EP_Validate_Copy').output.pipelineReturnValue",
+									"type": "Expression"
+								}
 							}
 						}
 					]
@@ -300,6 +300,9 @@
 				"type": "String"
 			},
 			"TableName": {
+				"type": "Array"
+			},
+			"arrRejected": {
 				"type": "Array"
 			}
 		},
