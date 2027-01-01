@@ -1662,30 +1662,11 @@
 							"isSequential": false,
 							"activities": [
 								{
-									"name": "Set variable1",
-									"type": "SetVariable",
-									"state": "Inactive",
-									"onInactiveMarkAs": "Succeeded",
-									"dependsOn": [],
-									"policy": {
-										"secureOutput": false,
-										"secureInput": false
-									},
-									"userProperties": [],
-									"typeProperties": {
-										"variableName": "test",
-										"value": {
-											"value": "@activity('LKP_config').output.value",
-											"type": "Expression"
-										}
-									}
-								},
-								{
 									"name": "EP_Validate_Copy",
 									"type": "ExecutePipeline",
 									"dependsOn": [
 										{
-											"activity": "Set variable1",
+											"activity": "Append variable1",
 											"dependencyConditions": [
 												"Succeeded"
 											]
@@ -1706,7 +1687,10 @@
 												"value": "@concat(item().FilePrefix, variables('varRunDate'), '.csv')",
 												"type": "Expression"
 											},
-											"FileType": "@item().FileType",
+											"FileType": {
+												"value": "@item().FileType",
+												"type": "Expression"
+											},
 											"ExpectedColumns": {
 												"value": "@string(item().ExpectedColumns)",
 												"type": "Expression"
@@ -1719,6 +1703,57 @@
 												"value": "@pipeline().RunId\n",
 												"type": "Expression"
 											}
+										}
+									}
+								},
+								{
+									"name": "Append variable1",
+									"type": "AppendVariable",
+									"state": "Inactive",
+									"onInactiveMarkAs": "Succeeded",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"variableName": "TableName",
+										"value": {
+											"value": "@item().FilePrefix",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					},
+					{
+						"name": "IF_rejected",
+						"type": "ForEach",
+						"dependsOn": [
+							{
+								"activity": "FE_files",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"userProperties": [],
+						"typeProperties": {
+							"items": {
+								"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')",
+								"type": "Expression"
+							},
+							"isSequential": true,
+							"activities": [
+								{
+									"name": "AV_rejected",
+									"description": "AV_rejected",
+									"type": "AppendVariable",
+									"dependsOn": [],
+									"userProperties": [],
+									"typeProperties": {
+										"variableName": "arrRejected",
+										"value": {
+											"value": "@activity('EP_Validate_Copy').output.pipelineReturnValue",
+											"type": "Expression"
 										}
 									}
 								}
@@ -1740,6 +1775,12 @@
 					},
 					"test": {
 						"type": "String"
+					},
+					"TableName": {
+						"type": "Array"
+					},
+					"arrRejected": {
+						"type": "Array"
 					}
 				},
 				"folder": {
@@ -1753,6 +1794,68 @@
 				"[concat(variables('factoryId'), '/linkedServices/ls_sql_hr')]",
 				"[concat(variables('factoryId'), '/pipelines/pl_hr_validate_copy')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/pl_hr_validate_copy')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Set variable1",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "pipelineReturnValue",
+							"value": [
+								{
+									"key": "Status",
+									"value": {
+										"type": "String",
+										"content": "Rejected"
+									}
+								}
+							],
+							"setSystemVariable": true
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"FileName": {
+						"type": "string"
+					},
+					"FileType": {
+						"type": "string"
+					},
+					"ExpectedColumns": {
+						"type": "string"
+					},
+					"StagingFolder": {
+						"type": "string"
+					},
+					"ParentRunId": {
+						"type": "string"
+					}
+				},
+				"variables": {
+					"test": {
+						"type": "String"
+					}
+				},
+				"folder": {
+					"name": "HR"
+				},
+				"annotations": []
+			},
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/sqltalecopypipeline')]",
@@ -3421,59 +3524,6 @@
 				"[concat(variables('factoryId'), '/datasets/ds_FileValidationGen2')]",
 				"[concat(variables('factoryId'), '/datasets/ds_sink_error_file')]"
 			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/pl_hr_validate_copy')]",
-			"type": "Microsoft.DataFactory/factories/pipelines",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"activities": [
-					{
-						"name": "Set variable1",
-						"type": "SetVariable",
-						"dependsOn": [],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "test",
-							"value": "test"
-						}
-					}
-				],
-				"policy": {
-					"elapsedTimeMetric": {}
-				},
-				"parameters": {
-					"FileName": {
-						"type": "string"
-					},
-					"FileType": {
-						"type": "string"
-					},
-					"ExpectedColumns": {
-						"type": "string"
-					},
-					"StagingFolder": {
-						"type": "string"
-					},
-					"ParentRunId": {
-						"type": "string"
-					}
-				},
-				"variables": {
-					"test": {
-						"type": "String"
-					}
-				},
-				"folder": {
-					"name": "HR"
-				},
-				"annotations": []
-			},
-			"dependsOn": []
 		}
 	]
 }
