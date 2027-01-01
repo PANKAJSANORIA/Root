@@ -46,10 +46,6 @@
 		"variables": {
 			"test": {
 				"type": "String"
-			},
-			"Status": {
-				"type": "String",
-				"defaultValue": "Rejected"
 			}
 		},
 		"folder": {

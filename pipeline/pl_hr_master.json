@@ -191,37 +191,11 @@
 					"isSequential": false,
 					"activities": [
 						{
-							"name": "Set variable1",
-							"type": "SetVariable",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
-							"dependsOn": [
-								{
-									"activity": "Append variable1",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"variableName": "test",
-								"value": {
-									"value": "@activity('LKP_config').output.value[item()].FilePrefix",
-									"type": "Expression"
-								}
-							}
-						},
-						{
 							"name": "EP_Validate_Copy",
 							"type": "ExecutePipeline",
 							"dependsOn": [
 								{
-									"activity": "Set variable1",
+									"activity": "Append variable1",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -264,6 +238,8 @@
 						{
 							"name": "Append variable1",
 							"type": "AppendVariable",
+							"state": "Inactive",
+							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [],
 							"userProperties": [],
 							"typeProperties": {
@@ -291,6 +267,7 @@
 						"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')",
 						"type": "Expression"
 					},
+					"isSequential": true,
 					"activities": [
 						{
 							"name": "Set variable2",
