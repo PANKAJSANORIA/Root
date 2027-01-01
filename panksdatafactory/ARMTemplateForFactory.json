@@ -1726,7 +1726,7 @@
 					},
 					{
 						"name": "IF_rejected",
-						"type": "ForEach",
+						"type": "IfCondition",
 						"dependsOn": [
 							{
 								"activity": "FE_files",
@@ -1737,22 +1737,20 @@
 						],
 						"userProperties": [],
 						"typeProperties": {
-							"items": {
-								"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')",
+							"expression": {
+								"value": "@equals(activity('EP_validate_copy').output.pipelineReturnValue.Stat\nus, 'Rejected')",
 								"type": "Expression"
 							},
-							"isSequential": true,
-							"activities": [
+							"ifTrueActivities": [
 								{
 									"name": "AV_rejected",
-									"description": "AV_rejected",
 									"type": "AppendVariable",
 									"dependsOn": [],
 									"userProperties": [],
 									"typeProperties": {
 										"variableName": "arrRejected",
 										"value": {
-											"value": "@activity('EP_Validate_Copy').output.pipelineReturnValue",
+											"value": "@activity('EP_validate_copy').output.pipelineReturnValue.FileName",
 											"type": "Expression"
 										}
 									}
