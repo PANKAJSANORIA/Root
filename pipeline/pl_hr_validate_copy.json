@@ -31,7 +31,8 @@
 						{
 							"key": "FileName",
 							"value": {
-								"type": "String"
+								"type": "String",
+								"content": "abc"
 							}
 						}
 					],
@@ -47,20 +48,37 @@
 					"variableName": "Status1",
 					"value": "Rejected"
 				}
+			},
+			{
+				"name": "Get Metadata1",
+				"type": "GetMetadata",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
 			}
 		],
 		"parameters": {
 			"FileName": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "emp_master_"
 			},
 			"FileType": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "EMPLOYEE"
 			},
 			"ExpectedColumns": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "9"
 			},
 			"StagingFolder": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "staging/employee"
 			},
 			"ParentRunId": {
 				"type": "string"
