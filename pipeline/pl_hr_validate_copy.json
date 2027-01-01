@@ -12,8 +12,17 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "test",
-					"value": "test"
+					"variableName": "pipelineReturnValue",
+					"value": [
+						{
+							"key": "Status",
+							"value": {
+								"type": "String",
+								"content": "Rejected"
+							}
+						}
+					],
+					"setSystemVariable": true
 				}
 			}
 		],

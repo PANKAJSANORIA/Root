@@ -193,8 +193,6 @@
 						{
 							"name": "Set variable1",
 							"type": "SetVariable",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [],
 							"policy": {
 								"secureOutput": false,
@@ -212,6 +210,8 @@
 						{
 							"name": "EP_Validate_Copy",
 							"type": "ExecutePipeline",
+							"state": "Inactive",
+							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [
 								{
 									"activity": "Set variable1",
@@ -235,7 +235,10 @@
 										"value": "@concat(item().FilePrefix, variables('varRunDate'), '.csv')",
 										"type": "Expression"
 									},
-									"FileType": "@item().FileType",
+									"FileType": {
+										"value": "@item().FileType",
+										"type": "Expression"
+									},
 									"ExpectedColumns": {
 										"value": "@string(item().ExpectedColumns)",
 										"type": "Expression"
@@ -249,6 +252,41 @@
 										"type": "Expression"
 									}
 								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "IF_rejected",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "FE_files",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')\n",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Set variable2",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "test",
+								"value": ""
 							}
 						}
 					]
