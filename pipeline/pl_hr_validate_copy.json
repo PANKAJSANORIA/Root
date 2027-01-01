@@ -334,6 +334,24 @@
 								}
 							]
 						}
+					],
+					"defaultActivities": [
+						{
+							"name": "FAIL_unknown",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": {
+									"value": "@concat('Unknown file type ', pipeline().parameters.FileType)",
+									"type": "Expression"
+								},
+								"errorCode": {
+									"value": "1",
+									"type": "Expression"
+								}
+							}
+						}
 					]
 				}
 			}
@@ -341,7 +359,7 @@
 		"parameters": {
 			"FileName": {
 				"type": "string",
-				"defaultValue": "emp_master_30122026.csv"
+				"defaultValue": "emp_newjoin_30122026.csv"
 			},
 			"FileType": {
 				"type": "string",
