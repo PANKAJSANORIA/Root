@@ -5,7 +5,14 @@
 			{
 				"name": "Set variable1",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Append variable1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -20,9 +27,25 @@
 								"type": "String",
 								"content": "Rejected"
 							}
+						},
+						{
+							"key": "FileName",
+							"value": {
+								"type": "String"
+							}
 						}
 					],
 					"setSystemVariable": true
+				}
+			},
+			{
+				"name": "Append variable1",
+				"type": "AppendVariable",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "Status1",
+					"value": "Rejected"
 				}
 			}
 		],
@@ -46,6 +69,9 @@
 		"variables": {
 			"test": {
 				"type": "String"
+			},
+			"Status1": {
+				"type": "Array"
 			}
 		},
 		"folder": {

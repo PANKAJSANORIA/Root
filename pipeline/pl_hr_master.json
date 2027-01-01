@@ -249,41 +249,39 @@
 									"type": "Expression"
 								}
 							}
-						}
-					]
-				}
-			},
-			{
-				"name": "IF_rejected",
-				"type": "IfCondition",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
-				"dependsOn": [
-					{
-						"activity": "FE_files",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"userProperties": [],
-				"typeProperties": {
-					"expression": {
-						"value": "@equals(activity('EP_validate_copy').output.pipelineReturnValue.Status, 'Rejected')",
-						"type": "Expression"
-					},
-					"ifTrueActivities": [
+						},
 						{
-							"name": "AV_rejected",
-							"type": "AppendVariable",
-							"dependsOn": [],
+							"name": "IF_rejected",
+							"type": "IfCondition",
+							"dependsOn": [
+								{
+									"activity": "EP_Validate_Copy",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "arrRejected",
-								"value": {
-									"value": "@activity('EP_Validate_Copy').output.pipelineReturnValue",
+								"expression": {
+									"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')",
 									"type": "Expression"
-								}
+								},
+								"ifTrueActivities": [
+									{
+										"name": "AV_rejected",
+										"type": "AppendVariable",
+										"dependsOn": [],
+										"userProperties": [],
+										"typeProperties": {
+											"variableName": "arrRejected",
+											"value": {
+												"value": "@activity('EP_Validate_Copy').output.pipelineReturnValue.FileName",
+												"type": "Expression"
+											}
+										}
+									}
+								]
 							}
 						}
 					]
