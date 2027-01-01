@@ -17,10 +17,7 @@
 				"typeProperties": {
 					"dataset": {
 						"referenceName": "ds_hr_csv",
-						"type": "DatasetReference",
-						"parameters": {
-							"FileName": "*.*"
-						}
+						"type": "DatasetReference"
 					},
 					"fieldList": [
 						"childItems",
