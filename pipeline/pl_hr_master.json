@@ -174,8 +174,6 @@
 			{
 				"name": "FE_files",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "SP_log_start",
@@ -195,7 +193,16 @@
 						{
 							"name": "Set variable1",
 							"type": "SetVariable",
-							"dependsOn": [],
+							"state": "Inactive",
+							"onInactiveMarkAs": "Succeeded",
+							"dependsOn": [
+								{
+									"activity": "Append variable1",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"secureOutput": false,
 								"secureInput": false
@@ -204,7 +211,7 @@
 							"typeProperties": {
 								"variableName": "test",
 								"value": {
-									"value": "@activity('LKP_config').output.value[item()].fileprefix",
+									"value": "@activity('LKP_config').output.value[item()].FilePrefix",
 									"type": "Expression"
 								}
 							}
@@ -253,6 +260,16 @@
 									}
 								}
 							}
+						},
+						{
+							"name": "Append variable1",
+							"type": "AppendVariable",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "TableName",
+								"value": "@item().FilePrefix"
+							}
 						}
 					]
 				}
@@ -260,6 +277,8 @@
 			{
 				"name": "IF_rejected",
 				"type": "ForEach",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "FE_files",
@@ -278,6 +297,8 @@
 						{
 							"name": "Set variable2",
 							"type": "SetVariable",
+							"state": "Inactive",
+							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [],
 							"policy": {
 								"secureOutput": false,
@@ -304,6 +325,9 @@
 			},
 			"test": {
 				"type": "String"
+			},
+			"TableName": {
+				"type": "Array"
 			}
 		},
 		"folder": {
