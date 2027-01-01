@@ -277,8 +277,6 @@
 			{
 				"name": "IF_rejected",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "FE_files",
@@ -290,15 +288,13 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')\n",
+						"value": "@equals(activity('EP_Validate_Copy').output.pipelineReturnValue.Status, 'Rejected')",
 						"type": "Expression"
 					},
 					"activities": [
 						{
 							"name": "Set variable2",
 							"type": "SetVariable",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
 							"dependsOn": [],
 							"policy": {
 								"secureOutput": false,
